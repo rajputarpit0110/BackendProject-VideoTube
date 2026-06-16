@@ -1,0 +1,32 @@
+import { Router } from "express";
+import {loginUser, logOutUser, registerUser} from "../controllers/user.controller.js"
+import {upload} from "../middlewares/multer.middleware.js"
+import { verifyJWT } from "../middlewares/auth.middleware.js";
+
+const router = Router()
+
+router.route("/register").post(
+    upload.fields([
+        {
+            name : "avatar",
+            maxCount : 1
+        },
+        {
+            name : "coverImage",
+            maxCount : 1
+        }
+    ]),
+    registerUser
+)
+
+router.route("/login").post(loginUser)
+
+// secured routes
+router.route("/logout").post(verifyJWT, logOutUser)     // yaha pehle method chalega verifyJWT usme last
+                                                        // me next() likha hota hai wo next method 
+                                                        // run krne ko bolta hai mtlb logOutUser wala method
+
+                                                        
+
+
+export default router
